@@ -7,7 +7,7 @@
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
-      "description": "Keep the Go toolchain in go.mod and the golang build image on the same version.",
+      "description": "The golang image sets GOTOOLCHAIN=local, so its own Go builds the binary: move it together with the toolchain in go.mod.",
       "matchPackageNames": ["go", "golang"],
       "groupName": "go"
     }
