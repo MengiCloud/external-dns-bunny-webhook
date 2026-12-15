@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommits"],
+  "dependencyDashboardTitle": "Renovate Dependency Dashboard",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "The golang image sets GOTOOLCHAIN=local, so its own Go builds the binary: move it together with the toolchain in go.mod.",
+      "matchPackageNames": ["go", "golang"],
+      "groupName": "go"
+    }
+  ]
+}
